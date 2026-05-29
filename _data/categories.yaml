@@ -66,6 +66,11 @@
           r1: 60
           c1: 50
 
+      - name: line_nd
+        args:
+          start: [10, 20]
+          stop: [60, 140]
+
       # - name: line_aa
       #   args:
       #     r0: 40
@@ -83,6 +88,18 @@
           r: [10, 20, 80, 10]
           c: [10, 70, 40, 10]
 
+      - name: rectangle
+        args:
+          start: [20, 30]
+          extent: [50, 90]
+
+      - name: rectangle_perimeter
+        args:
+          start: [20, 30]
+          extent: [50, 90]
+
+      # - name: polygon2mask
+      # - name: random_shapes
       # - name: set_color
       #   args:
       #     img
@@ -117,6 +134,7 @@
             image: text_inverted
         # - name: histogram
         # - name: is_low_contrast
+        # - name: match_histograms
 
         - name: rescale_intensity
           args:
@@ -127,9 +145,7 @@
     - name: ''
       children:
         # - name: blob_dog
-                #
         # - name: blob_doh
-                #
         # - name: blob_log
 
         - name: canny
@@ -162,13 +178,18 @@
 
         # - name: corner_subpix
         # - name: daisy
+        # - name: draw_haar_like_feature
         # - name: draw_multiblock_lbp
-        # - name: greycomatrix
-        # - name: greycoprops
+        # - name: fisher_vector
+        # - name: graycomatrix
+        # - name: graycoprops
+        # - name: haar_like_feature
+        # - name: haar_like_feature_coord
         # - name: hessian_matrix
         # - name: hessian_matrix_det
         # - name: hessian_matrix_eigvals
         # - name: hog
+        # - name: learn_gmm
 
         - name: local_binary_pattern
           args:
@@ -186,25 +207,49 @@
         #     width:
         #     height:
 
+        # - name: multiscale_basic_features
+
         # - name: peak_local_max
         #   args:
         #     image: text_inverted
 
-        # - name: plot_matches
-        # - name: register_translation
+        # - name: plot_matched_features
 
         - name: shape_index
           args:
             image: text_inverted
 
         # - name: structure_tensor
-        # - name: structure_tensor_eigvals
+        # - name: structure_tensor_eigenvalues
 
 - name: filters
   children:
     - name: ''
       children:
-        # - name: copy_func
+        # - name: apply_hysteresis_threshold
+        # - name: correlate_sparse
+
+        - name: butterworth
+          args:
+            image: text_inverted
+
+        - name: difference_of_gaussians
+          args:
+            image: text_inverted
+            low_sigma: 1
+            high_sigma: 5
+
+        - name: farid
+          args:
+            image: text_inverted
+
+        - name: farid_h
+          args:
+            image: text_inverted
+
+        - name: farid_v
+          args:
+            image: text_inverted
 
         - name: frangi
           args:
@@ -224,13 +269,18 @@
           args:
             image: text_inverted
 
-        # - name: inverse
+        # - name: filter_forward
+        # - name: filter_inverse
 
         - name: laplace
           args:
             image: text_inverted
 
         - name: median
+          args:
+            image: text_inverted
+
+        - name: meijering
           args:
             image: text_inverted
 
@@ -257,6 +307,10 @@
             image: text_inverted
 
         - name: roberts_pos_diag
+          args:
+            image: text_inverted
+
+        - name: sato
           args:
             image: text_inverted
 
@@ -294,6 +348,7 @@
 
         # - name: threshold_mean
         # - name: threshold_minimum
+        # - name: threshold_multiotsu
 
         - name: threshold_niblack
           args:
@@ -305,10 +360,15 @@
           args:
             image: text_inverted
 
+        - name: unsharp_mask
+          args:
+            image: text_inverted
+
         # - name: threshold_triangle
         # - name: threshold_yen
         # - name: try_all_threshold
         # - name: wiener
+        # - name: window
 
     - name: rank
       children:
@@ -362,6 +422,11 @@
             footprint: 'disk(5)'
             p0: 0.2
             p1: 0.8
+
+        - name: majority
+          args:
+            image: text_inverted
+            footprint: 'disk(5)'
 
         - name: maximum
           args:
@@ -470,84 +535,56 @@
         #     image: text
         #     footprint: 'disk(5)'
 
-# - name: future
+# - name: graph
 #   children:
-#     - name: graph
+#     - name: ''
 #       children:
+#         - name: central_pixel
 #         - name: cut_normalized
-#           args:
-#             labels:
-#             rag:
-#
 #         - name: cut_threshold
-#           args:
-#             labels:
-#
 #         - name: merge_hierarchical
-#
-#         - name: ncut
-#           args:
-#             labels:
-#             rag:
-#
+#         - name: pixel_graph
 #         - name: rag_boundary
-#           args:
-#             labels:
-#
 #         - name: rag_mean_color
-#           args:
-#             image:
-#
+#         - name: route_through_array
+#         - name: shortest_path
 #         - name: show_rag
-#           args:
-#             labels:
-#             rag:
-#             image:
 
 # - name: measure
 #   children:
 #     - name: ''
 #       children:
-        # - name: approximate_polygon
-
-        # - name: block_reduce
-        #   args:
-        #     block_size: [3, 5]
-
-        # - name: compare_mse
-        # - name: compare_nrmse
-        # - name: compare_psnr
-        # - name: compare_ssim
-        # - name: correct_mesh_orientation
-        # - name: find_contours
-        # - name: grid_points_in_poly
-
-        # - name: label
-        #   args:
-        #     input: text_bw_inverted
-
-        # - name: marching_cubes
-        # - name: marching_cubes_classic
-        # - name: marching_cubes_lewiner
-        # - name: mesh_surface_area
-
-        # - name: moments
-        #   args:
-        #     image: text_bw_inverted
-
-        # - name: moments_central
-        # - name: moments_hu
-        # - name: moments_normalized
-        # - name: perimeter
-        # - name: points_in_poly
-        # - name: profile_line
-        # - name: ransac
-
-        # - name: regionprops
-        #   args:
-        #     image: labels
-
-        # - name: subdivide_polygon
+#         - name: approximate_polygon
+#         - name: block_reduce
+#         - name: blur_effect
+#         - name: centroid
+#         - name: euler_number
+#         - name: find_contours
+#         - name: grid_points_in_poly
+#         - name: inertia_tensor
+#         - name: inertia_tensor_eigvals
+#         - name: intersection_coeff
+#         - name: label
+#         - name: manders_coloc_coeff
+#         - name: manders_overlap_coeff
+#         - name: marching_cubes
+#         - name: mesh_surface_area
+#         - name: moments
+#         - name: moments_central
+#         - name: moments_coords
+#         - name: moments_coords_central
+#         - name: moments_hu
+#         - name: moments_normalized
+#         - name: pearson_corr_coeff
+#         - name: perimeter
+#         - name: perimeter_crofton
+#         - name: points_in_poly
+#         - name: profile_line
+#         - name: ransac
+#         - name: regionprops
+#         - name: regionprops_table
+#         - name: shannon_entropy
+#         - name: subdivide_polygon
 
 
 - name: morphology
@@ -576,6 +613,44 @@
             image: text_inverted
 
 
+        - name: isotropic_erosion
+          args:
+            image: text_inverted
+            radius: 5
+
+        - name: isotropic_dilation
+          args:
+            image: text_inverted
+            radius: 5
+
+        - name: isotropic_opening
+          args:
+            image: text_inverted
+            radius: 5
+
+        - name: isotropic_closing
+          args:
+            image: text_inverted
+            radius: 5
+
+
+        - name: area_closing
+          args:
+            image: text_inverted
+
+        - name: area_opening
+          args:
+            image: text_inverted
+
+        - name: diameter_closing
+          args:
+            image: text_inverted
+
+        - name: diameter_opening
+          args:
+            image: text_inverted
+
+
         - name: black_tophat
           args:
             image: text_inverted
@@ -593,15 +668,27 @@
           args:
             image: text_bw_inverted
 
+        # - name: flood
+        # - name: flood_fill
+        # - name: h_maxima
+        # - name: h_minima
+
         # - name: label
         #   args:
         #     image: text_bw_inverted
+
+        # - name: local_maxima
+        # - name: local_minima
+        # - name: max_tree
+        # - name: max_tree_local_maxima
 
         - name: medial_axis
           args:
             image: text_bw_inverted
 
         # - name: reconstruction
+
+        # - name: remove_objects_by_distance
 
         # - name: remove_small_holes
         #   args:
@@ -613,20 +700,20 @@
           args:
             image: text_bw_inverted
 
-        # - name: skeletonize_3d
-
         - name: thin
           args:
             image: text_bw_inverted
 
-        # - name: watershed
-        # - name: cube
+        # Structuring elements / footprints:
         # - name: diamond
         # - name: disk
+        # - name: ellipse
+        # - name: footprint_from_sequence
+        # - name: footprint_rectangle
+        # - name: mirror_footprint
         # - name: octagon
         # - name: octahedron
-        # - name: rectangle
-        # - name: square
+        # - name: pad_footprint
         # - name: star
 
 
@@ -634,10 +721,16 @@
   children:
     - name: ''
       children:
+        # - name: ball_kernel
+        # - name: calibrate_denoiser
+        # - name: cycle_spin
+
         # - name: denoise_bilateral
         #   geometry: [120, 220, 90, 160]
         #   args:
         #     image: rocket
+
+        # - name: denoise_invariant
 
         - name: denoise_nl_means
           args:
@@ -650,6 +743,7 @@
 
         # - name: denoise_tv_chambolle
         # - name: denoise_wavelet
+        # - name: ellipsoid_kernel
         # - name: estimate_sigma
         # - name: inpaint_biharmonic
 
@@ -660,6 +754,10 @@
         # - name: unsupervised_wiener
         #   args:
         #     psf: np.ones((5, 5)) / 25
+
+        - name: rolling_ball
+          args:
+            image: text_inverted
 
         - name: unwrap_phase
           args:
@@ -675,10 +773,15 @@
     - name: ''
       children:
         # - name: active_contour
+        # - name: chan_vese
+        # - name: checkerboard_level_set
 
         # - name: clear_border
         #   args:
         #     labels:
+
+        # - name: disk_level_set
+        # - name: expand_labels
 
         - name: felzenszwalb
           args:
@@ -688,11 +791,18 @@
         #   args:
         #     label_img:
 
+        # - name: flood
+        # - name: flood_fill
+        # - name: inverse_gaussian_gradient
+
         # - name: join_segmentations
 
         # - name: mark_boundaries
         #   args:
         #     label_img:
+
+        # - name: morphological_chan_vese
+        # - name: morphological_geodesic_active_contour
 
         - name: quickshift
           geometry: [120, 220, 90, 160]
@@ -781,6 +891,7 @@
 
         # - name: rescale
         # - name: resize
+        # - name: resize_local_mean
 
         - name: rotate
           geometry: [120, 220, 90, 160]
@@ -788,19 +899,15 @@
             image: rocket
             angle: 180
 
-        # - name: seam_carve
-        #   geometry: [120, 220, 90, 160]
-        #   args:
-        #     image: text_bw
-        #     energy_map: text_bw_inverted
-        #     mode: horizontal
-        #     num: 20
-
         - name: swirl
           args:
             image: text_inverted
             center: [90, 45]
             strength: 5
+
+        - name: warp_polar
+          args:
+            image: text_inverted
 
         # - name: warp
         # - name: warp_coords
@@ -810,11 +917,13 @@
     - name: ''
       children:
         # - name: apply_parallel
-        # - name: copy_func
+        # - name: compare_images
         # - name: crop
         # - name: dtype_limits
         # - name: img_as_bool
         # - name: img_as_float
+        # - name: img_as_float32
+        # - name: img_as_float64
         # - name: img_as_int
         # - name: img_as_ubyte
         # - name: img_as_uint
@@ -823,8 +932,10 @@
           args:
             image: text_inverted
 
-        # - name: numpy_pad
-        # - name: pad
+        # - name: label_points
+        # - name: lookfor
+        # - name: map_array
+        # - name: montage
 
         - name: random_noise
           args:
@@ -838,6 +949,8 @@
           args:
             ar_shape: [90, 160]
             n_points: 100
+
+        # - name: slice_along_axes
 
         # - name: unique_rows
         #   args:
