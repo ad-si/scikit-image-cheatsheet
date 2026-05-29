@@ -23,7 +23,5 @@ make images/generated/%
 To continously monitor the source files and recompile on changes run:
 
 ```sh
-chokidar generate-images.py _data/categories.yaml -c 'make images/generated/%'
+watchexec --exts py,yaml 'make build'
 ```
-
-Chokidar can be installed with `npm install --global chokidar`
