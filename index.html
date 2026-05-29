@@ -2,15 +2,14 @@
 ---
 
 {% assign indent = '
-    ' %}
+' %}
 {% assign newline = '
 ' %}
 
 <head>
   <meta charset=utf-8>
   <title>Scikit-Image Cheatsheet</title>
-  <meta
-    name="description"
+  <meta name="description"
     content="All scikit-image methods for image creation &amp; manipulation and their output at a glance.">
   <meta name=viewport content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="screen.css">
@@ -43,77 +42,62 @@
   </section>
 
   <section id="social-buttons">
-    <iframe
-      class="github-button"
+    <iframe class="github-button"
       src="https://ghbtns.com/github-btn.html?user=feramhq&repo=scikit-image-cheatsheet&type=star&count=true&size=large"
-      frameborder="0"
-      scrolling="0">
+      frameborder="0" scrolling="0">
     </iframe>
   </section>
 
   {% for category in site.data.categories %}
-    <section>
+  <section>
     <h2><code>{{category.name}}</code></h2>
 
     {% if category.description %}
-      <div class="description">
-        <p>Use methods in the "{{category.name}}" module like this:</p>
-        {% highlight python %}{{category.description | strip}}{% endhighlight %}
-      </div>
+    <div class="description">
+      <p>Use methods in the "{{category.name}}" module like this:</p>
+      {% highlight python %}{{category.description | strip}}{% endhighlight %}
+    </div>
     {% endif %}
 
     {% for subcategory in category.children %}
-      <h3><code>{{subcategory.name}}</code></h3>
-      <ul>
-        {% for method in subcategory.children %}
-          {% assign api_url = 'http://scikit-image.org/docs/dev/api' %}
-          {% assign r_brace = '}' %}
+    <h3><code>{{subcategory.name}}</code></h3>
+    <ul>
+      {% for method in subcategory.children %}
+      {% assign api_url = 'http://scikit-image.org/docs/dev/api' %}
+      {% assign r_brace = '}' %}
 
-          {% capture method_name %}
-            {{category.name}}.{{subcategory.name}}.{{method.name}}
-          {% endcapture %}
+      {% capture method_name %}
+      {{category.name}}.{{subcategory.name}}.{{method.name}}
+      {% endcapture %}
 
-          {% capture method_url %}
-            {{api_url}}/skimage.{{category.name}}.{{subcategory.name}}.html
-            #skimage.{{method_name}}
-          {% endcapture %}
+      {% capture method_url %}
+      {{api_url}}/skimage.{{category.name}}.{{subcategory.name}}.html
+      #skimage.{{method_name}}
+      {% endcapture %}
 
-          {% capture args_str %}
-            {{method.args | remove: '>' | remove: '{' | remove: r_brace}}
-          {% endcapture %}
+      {% capture args_str %}
+      {{method.args | remove: '>' | remove: '{' | remove: r_brace}}
+      {% endcapture %}
 
-          {% assign argjoin = args_str | strip | split: ' "' | join: indent %}
+      {% assign argjoin = args_str | strip | split: ' "' | join: indent %}
 
-          {% capture code %}
-            {{method.name}}({{indent}}{{argjoin | remove: '"'}},{{newline}})
-          {% endcapture %}
+      {% capture code %}
+      {{method.name}}({{indent}}{{argjoin | remove: '"'}},{{newline}})
+      {% endcapture %}
 
-          <li>
-            <a href="{{method_url | strip_newlines | remove: ' ' | replace: '..', '.'}}">
-              {% highlight python %}{{code | strip}}{% endhighlight %}
-            </a>
-            <div class="example-images">
-              <img
-                src="images/source/{{method.args.image | default: 'blank'}}.png"
-                alt="Input image">
-              <img
-                src="images/generated/{{method_name | replace: '.', '/' | strip}}_out.png"
-                alt="Output image">
-            </div>
-          </li>
-        {% endfor %}
-      </ul>
+      <li>
+        <a href="{{method_url | strip_newlines | remove: ' ' | replace: '..', '.'}}">
+          {% highlight python %}{{code | strip}}{% endhighlight %}
+        </a>
+        <div class="example-images">
+          <img src="images/source/{{method.args.image | default: 'blank'}}.png" alt="Input image">
+          <img src="images/generated/{{method_name | replace: '.', '/' | strip}}_out.png" alt="Output image">
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
     {% endfor %}
-    </section>
+  </section>
   {% endfor %}
 
 </main>
-
-<script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga')
-  ga('create', 'UA-79167454-2', 'auto')
-  ga('send', 'pageview')
-</script>
